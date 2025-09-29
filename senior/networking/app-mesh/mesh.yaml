@@ -1,0 +1,91 @@
+{
+  "serviceDiscovery": {},
+  "virtualGateway": {
+    "name": "color-gateway",
+    "spec": {
+      "listeners": [
+        {
+          "portMapping": {
+            "port": 9080,
+            "protocol": "http"
+          }
+        }
+      ]
+    }
+  },
+  "virtualRouters": [
+    {
+      "name": "color-router",
+      "spec": {
+        "listeners": [
+          {
+            "portMapping": {
+              "port": 9080,
+              "protocol": "http"
+            }
+          }
+        ],
+        "routes": [
+          {
+            "name": "color-route",
+            "httpRoute": {
+              "match": {
+                "prefix": "/"
+              },
+              "action": {
+                "weightedTargets": [
+                  {
+                    "virtualNode": "colorteller-blue",
+                    "weight": 80
+                  },
+                  {
+                    "virtualNode": "colorteller-green",
+                    "weight": 20
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "virtualNodes": [
+    {
+      "name": "colorteller-blue",
+      "spec": {
+        "listeners": [
+          {
+            "portMapping": {
+              "port": 9080,
+              "protocol": "http"
+            }
+          }
+        ],
+        "serviceDiscovery": {
+          "dns": {
+            "hostname": "colorteller-blue.appmesh-demo.svc.cluster.local"
+          }
+        }
+      }
+    },
+    {
+      "name": "colorteller-green",
+      "spec": {
+        "listeners": [
+          {
+            "portMapping": {
+              "port": 9080,
+              "protocol": "http"
+            }
+          }
+        ],
+        "serviceDiscovery": {
+          "dns": {
+            "hostname": "colorteller-green.appmesh-demo.svc.cluster.local"
+          }
+        }
+      }
+    }
+  ]
+}
