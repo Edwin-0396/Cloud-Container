@@ -1,0 +1,8 @@
+replicaCount: 2
+image:
+  repository: public.ecr.aws/docker/library/nginx
+  tag: stable
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80

@@ -1,0 +1,27 @@
+awsRegion: us-east-1
+rbac:
+  serviceAccount:
+    create: false
+    name: cluster-autoscaler
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/cluster-autoscaler
+cloudProvider: aws
+extraArgs:
+  stderrthreshold: info
+  balance-similar-node-groups: "true"
+  skip-nodes-with-system-pods: "false"
+  expander: least-waste
+autoDiscovery:
+  clusterName: cloud-container-eks
+  tags:
+    - k8s.io/cluster-autoscaler/enabled
+    - k8s.io/cluster-autoscaler/cloud-container-eks
+resources:
+  requests:
+    cpu: 100m
+    memory: 300Mi
+  limits:
+    cpu: 200m
+    memory: 600Mi
+podAnnotations:
+  cluster-autoscaler.kubernetes.io/safe-to-evict: "false"

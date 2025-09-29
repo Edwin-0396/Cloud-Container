@@ -1,0 +1,35 @@
+apiVersion: appmesh.k8s.aws/v1beta2
+kind: VirtualNode
+metadata:
+  name: colorteller-blue
+  namespace: appmesh-demo
+spec:
+  podSelector:
+    matchLabels:
+      app: colorteller
+      version: blue
+  listeners:
+    - portMapping:
+        port: 9080
+        protocol: http
+  serviceDiscovery:
+    dns:
+      hostname: colorteller-blue.appmesh-demo.svc.cluster.local
+---
+apiVersion: appmesh.k8s.aws/v1beta2
+kind: VirtualNode
+metadata:
+  name: colorteller-green
+  namespace: appmesh-demo
+spec:
+  podSelector:
+    matchLabels:
+      app: colorteller
+      version: green
+  listeners:
+    - portMapping:
+        port: 9080
+        protocol: http
+  serviceDiscovery:
+    dns:
+      hostname: colorteller-green.appmesh-demo.svc.cluster.local
